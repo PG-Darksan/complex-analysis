@@ -73,8 +73,8 @@
     function applyTheme(theme) {
       const t = theme === "dark" ? "dark" : "light";
       html.setAttribute("data-theme", t);
-      if (moonIcon) moonIcon.hidden = t === "dark";
-      if (sunIcon) sunIcon.hidden = t !== "dark";
+      if (moonIcon) moonIcon.toggleAttribute("hidden", t === "dark");
+      if (sunIcon) sunIcon.toggleAttribute("hidden", t !== "dark");
       try {
         window.localStorage.setItem(THEME_STORAGE, t);
       } catch (_) {}
