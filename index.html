@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>複素数・複素解析アトラス — 高校の複素平面から大学の留数定理・リーマン面まで直感と数式で学ぶ</title>
+  <meta
+    name="description"
+    content="高校数学の虚数・複素平面・極形式・ド・モアブルの定理から、大学数学のオイラーの公式・コーシー＝リーマン方程式・等角写像・ドメインカラーリング・複素線積分・コーシーの積分定理・ローラン展開・留数定理・リーマン球面・フラクタル応用まで全12章と5つの動く実験室で網羅的に学べるWeb学習サイト。"
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="複素数・複素解析アトラス — Complex Analysis Atlas" />
+  <meta
+    property="og:description"
+    content="高校〜大学複素解析を全12章・5つの動く数学実験室（複素平面・等角写像＆翼型・ドメインカラーリング・複素積分＆留数・リーマン球面＆マンデルブロ）・演習クイズ20問・用語辞典50語で徹底解説。"
+  />
+  <meta property="og:url" content="https://pg-darksan.github.io/complex-analysis/" />
+  <link rel="canonical" href="https://pg-darksan.github.io/complex-analysis/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+  <!-- Fonts: Shippori Mincho (Editorial Display), Noto Sans JP (Body), JetBrains Mono (Math/Numbers) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- KaTeX for publication-grade mathematical formulas -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+    crossorigin="anonymous"
+  />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="./styles.css" />
+  <script defer src="./complex-engine.js"></script>
+  <script defer src="./data.js"></script>
+  <script defer src="./labs.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">本文へスキップ</a>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="複素数・複素解析アトラス トップへ">
+        <img class="brand-mark" src="./favicon.svg" width="34" height="34" alt="" />
+        <span class="brand-text">
+          <span class="brand-title">複素数・複素解析アトラス</span>
+          <span class="brand-sub">Complex Analysis Atlas</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="メインナビゲーション">
+        <a class="nav-link" href="#curriculum">全12章カリキュラム</a>
+        <a class="nav-link" href="#labs">動く実験室</a>
+        <a class="nav-link" href="#reference">定理・特異点マップ</a>
+        <a class="nav-link" href="#quiz-glossary">クイズ・辞典</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="header-visitor-chip" id="header-visitor-chip" title="サイト累計来客数">
+          <svg class="vc-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span class="vc-label">来客</span>
+          <span class="vc-value mono" id="header-visitor-count">...</span>
+        </div>
+
+        <button type="button" class="icon-btn" id="open-search-btn" aria-label="サイト内を検索">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="kbd-hint">/</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="カラーテーマを切替">
+          <svg id="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="メニューを開く" aria-expanded="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-kicker">HIGH SCHOOL TO UNIVERSITY COMPLEX ANALYSIS</p>
+          <h1 class="hero-title">数が回る。空間が写る。<br />複素数と複素平面のすべて。</h1>
+          <p class="hero-lead">
+            高校の虚数・極形式・ド・モアブルの定理から、大学のオイラーの公式・コーシー＝リーマン方程式・等角写像・複素積分・留数定理・リーマン球面・ゼータ関数まで。数式の厳密さと「手で触って動く」幾何学的直感を一本の道でつなぐオープン学習アトラスです。
+          </p>
+          <div class="hero-cta-row">
+            <a class="btn btn-primary" href="#curriculum">第1章から体系的に学ぶ</a>
+            <a class="btn btn-outline" href="#labs">動く複素解析実験室を開く</a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <div class="hero-stat-num">12章</div>
+              <div class="hero-stat-label">高校数II〜大学複素解析</div>
+            </div>
+            <div>
+              <div class="hero-stat-num">5ラボ</div>
+              <div class="hero-stat-label">触って動く可視化実験室</div>
+            </div>
+            <div>
+              <div class="hero-stat-num">20問</div>
+              <div class="hero-stat-label">解説つき実戦演習クイズ</div>
+            </div>
+            <div>
+              <div class="hero-stat-num">50語</div>
+              <div class="hero-stat-label">検索可能な用語・公式辞典</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Hero Complex Plane Stage -->
+        <div class="hero-stage" aria-label="インタラクティブ複素平面プレビュー">
+          <div class="hero-stage-top">
+            <div class="preset-row" role="group" aria-label="プレビューモード">
+              <button type="button" class="preset-pill is-active" data-hero-preset="euler">オイラー回転</button>
+              <button type="button" class="preset-pill" data-hero-preset="roots">1の6乗根</button>
+              <button type="button" class="preset-pill" data-hero-preset="spiral">べき乗螺旋 zⁿ</button>
+              <button type="button" class="preset-pill" data-hero-preset="fourier">複素周転円</button>
+            </div>
+            <button type="button" class="btn-ghost-sm" id="hero-play-btn">一時停止</button>
+          </div>
+          <div class="hero-canvas-wrap">
+            <canvas id="hero-canvas" aria-label="複素平面のリアルタイムアニメーション"></canvas>
+          </div>
+          <div class="hero-readout mono" id="hero-readout">z = ...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: 12-Chapter Curriculum -->
+    <section class="section" id="curriculum">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">COMPLETE 12-CHAPTER CURRICULUM</p>
+            <h2 class="section-title">高校から大学まで一気通貫・全12章カリキュラム</h2>
+            <p class="section-desc">
+              Stage I（高校数II・数C）から Stage IV（リーマン面・理工学応用）まで、各章に核心公式・直感と証明の骨格・ステップ例題・理解度チェックを収録しています。
+            </p>
+          </div>
+          <div class="progress-widget" aria-live="polite">
+            <div class="progress-label" id="progress-text">学習進捗 0 / 12 章</div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-filter-bar" id="stage-filter-bar" role="group" aria-label="学習ステージで絞り込み"></div>
+
+        <div class="curriculum-layout">
+          <aside class="chapter-list" id="chapter-list" aria-label="章の一覧"></aside>
+          <article class="chapter-reader" id="chapter-reader" aria-live="polite"></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sponsor Banner 1: Featured HisatorNotebook PR -->
+    <aside class="sponsor-section" aria-label="スポンサー広告：HisatorNotebook">
+      <div class="container">
+        <div class="sponsor-card">
+          <img
+            class="sponsor-logo"
+            src="./assets/hisator-logo.png"
+            width="68"
+            height="68"
+            alt="HisatorNotebook アプリアイコン"
+            decoding="async"
+          />
+          <div class="sponsor-body">
+            <div class="sponsor-pr-row">
+              <span class="sponsor-pr-badge">PR · 広告</span>
+              <span class="sponsor-kicker">マップもノートもPDFも動画も1つに — オールインワン学習ワークスペース</span>
+            </div>
+            <h3>複素解析の定理・証明・計算ノートを「思考マップ」で構造化 — HisatorNotebook</h3>
+            <p>
+              マインドマップ・PDF直接ペン書き込み・Markdown・広告なし動画学習プレイヤーを1ウィンドウに統合。ChatGPT / Gemini / Claude 連携や4画面分割で、大学数学・資格試験の学習効率を劇的に引き上げます。
+            </p>
+            <ul class="sponsor-features">
+              <li>階層マインドマップ＆全体図ミニマップ</li>
+              <li>PDF直接書き込み・Office＆Markdown編集</li>
+              <li>広告なし集中動画プレイヤー</li>
+              <li>3大AI連携 ＆ 317資格試験対策</li>
+              <li>2分割・4画面分割ワークスペース</li>
+            </ul>
+          </div>
+          <div class="sponsor-cta">
+            <a
+              class="btn btn-primary"
+              id="ad-mid-cta"
+              href="https://hisator-notebook.com/"
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+            >
+              HisatorNotebook 公式サイトを見る ↗
+            </a>
+            <span class="sponsor-platform-note">Windows 10/11 · Android 8.0+ · 30言語対応</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Section 2: 5 Interactive Mathematical Laboratories -->
+    <section class="section section-alt" id="labs">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">INTERACTIVE COMPLEX ANALYSIS LABORATORIES</p>
+            <h2 class="section-title">動く複素数・複素解析実験室（全5ラボ）</h2>
+            <p class="section-desc">
+              複素平面上の点をドラッグして極形式と $n$ 乗根を確かめ、等角写像で翼型を作り、任意の複素関数をドメインカラーリングし、積分閉曲線を動かして留数定理 $2\pi i \sum \mathrm{Res}$ の一致をリアルタイムで検証できます。
+            </p>
+          </div>
+        </div>
+
+        <div class="lab-tabs" role="tablist" aria-label="実験室を選択">
+          <button type="button" class="lab-tab is-active" role="tab" aria-selected="true" data-lab-tab="lab-plane">
+            <span class="lab-tab-num">01</span>複素平面・極形式＆ド・モアブル
+          </button>
+          <button type="button" class="lab-tab" role="tab" aria-selected="false" data-lab-tab="lab-conformal">
+            <span class="lab-tab-num">02</span>等角写像・メビウス＆翼型
+          </button>
+          <button type="button" class="lab-tab" role="tab" aria-selected="false" data-lab-tab="lab-domain">
+            <span class="lab-tab-num">03</span>ドメインカラーリングスタジオ
+          </button>
+          <button type="button" class="lab-tab" role="tab" aria-selected="false" data-lab-tab="lab-contour">
+            <span class="lab-tab-num">04</span>複素線積分＆留数シミュレーター
+          </button>
+          <button type="button" class="lab-tab" role="tab" aria-selected="false" data-lab-tab="lab-sphere">
+            <span class="lab-tab-num">05</span>リーマン球面＆フラクタル
+          </button>
+        </div>
+
+        <!-- Lab 01: Complex Plane & Polar Operations -->
+        <div class="lab-panel" data-lab-panel="lab-plane">
+          <div class="lab-header">
+            <div>
+              <h3>ラボ01：複素平面・極形式＆ド・モアブル実験室</h3>
+              <p>Canvas 上の点 $z_1, z_2$ を直接ドラッグして、加減乗除・べき乗 $z_1^n$・$n$ 乗根の幾何学的意味を体感できます。</p>
+            </div>
+            <button type="button" class="btn-ghost-sm" id="lab1-reset">初期位置にリセット</button>
+          </div>
+          <div class="lab-grid">
+            <div class="canvas-frame">
+              <canvas id="lab1-canvas" aria-label="複素平面演算インタラクティブキャンバス"></canvas>
+              <span class="canvas-caption">点を直接ドラッグ可能</span>
+            </div>
+            <div class="lab-controls">
+              <div class="control-group">
+                <div class="control-label"><span>演算モード</span></div>
+                <div class="preset-row" role="group" aria-label="複素演算モード">
+                  <button type="button" class="preset-pill" data-lab1-mode="add">和 z₁+z₂</button>
+                  <button type="button" class="preset-pill is-active" data-lab1-mode="mul">積 z₁·z₂</button>
+                  <button type="button" class="preset-pill" data-lab1-mode="div">商 z₁/z₂</button>
+                  <button type="button" class="preset-pill" data-lab1-mode="pow">べき乗 z₁ⁿ</button>
+                  <button type="button" class="preset-pill" data-lab1-mode="roots">n 乗根 wⁿ=z₁</button>
+                </div>
+              </div>
+
+              <div class="control-group" id="lab1-n-group" hidden>
+                <div class="control-label">
+                  <span>指数 / 次数 n</span>
+                  <span class="mono" id="lab1-n-val">n = 4</span>
+                </div>
+                <input type="range" id="lab1-n" min="-6" max="12" step="1" value="4" />
+              </div>
+
+              <div class="metrics-box" id="lab1-readout"></div>
+
+              <div class="lab-note">
+                <strong>注目ポイント：</strong>「積 $z_1\cdot z_2$」では緑と青の角度弧の合計が橙の角度弧になり、「$n$ 乗根」では $z_1$ を回すと正 $n$ 角形全体が $1/n$ の速度で回転します。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lab 02: Conformal Mappings & Airfoil -->
+        <div class="lab-panel" data-lab-panel="lab-conformal" hidden>
+          <div class="lab-header">
+            <div>
+              <h3>ラボ02：等角写像・メビウス変換＆ジューコフスキー翼型ラボ</h3>
+              <p>左の $z$-平面上でプローブ $z_0$（または円の中心）をドラッグし、右の $w = f(z)$-平面で角度 $90^\circ$ が保たれる様子を観察します。</p>
+            </div>
+          </div>
+
+          <div class="control-group" style="margin-bottom: 14px;">
+            <div class="preset-row" role="group" aria-label="等角写像プリセット">
+              <button type="button" class="preset-pill is-active" data-lab2-map="z2">w = z²</button>
+              <button type="button" class="preset-pill" data-lab2-map="inv">w = 1/z（反転）</button>
+              <button type="button" class="preset-pill" data-lab2-map="exp">w = eᶻ（指数）</button>
+              <button type="button" class="preset-pill" data-lab2-map="sin">w = sin z</button>
+              <button type="button" class="preset-pill" data-lab2-map="cayley">ケイリー変換 (z−i)/(z+i)</button>
+              <button type="button" class="preset-pill" data-lab2-map="joukowsky">ジューコフスキー翼型</button>
+            </div>
+          </div>
+
+          <div class="lab-dual-canvases" style="margin-bottom: 16px;">
+            <div class="canvas-frame">
+              <canvas id="lab2-z-canvas" aria-label="入力 z-平面"></canvas>
+              <span class="canvas-caption">入力 z-平面（ドラッグ可能）</span>
+            </div>
+            <div class="canvas-frame">
+              <canvas id="lab2-w-canvas" aria-label="写像後 w-平面"></canvas>
+              <span class="canvas-caption">像 w = f(z)-平面</span>
+            </div>
+          </div>
+
+          <div class="lab-grid">
+            <div class="metrics-box" id="lab2-readout"></div>
+            <div class="lab-note" id="lab2-note"></div>
+          </div>
+        </div>
+
+        <!-- Lab 03: Domain Coloring Studio -->
+        <div class="lab-panel" data-lab-panel="lab-domain" hidden>
+          <div class="lab-header">
+            <div>
+              <h3>ラボ03：ドメインカラーリング・複素関数スタジオ</h3>
+              <p>複素関数 $w = f(z)$ の<strong>偏角を色相</strong>、<strong>絶対値を明度と等高線</strong>で表します。零点は黒く沈み（反時計回りに虹）、極は白く輝きます（時計回りに虹）。</p>
+            </div>
+          </div>
+          <div class="lab-grid">
+            <div>
+              <div class="canvas-frame is-square" style="max-height: 490px;">
+                <canvas id="lab3-canvas" aria-label="ドメインカラーリング可視化キャンバス"></canvas>
+                <span class="canvas-caption">マウス移動で f(z), f'(z) を計測</span>
+              </div>
+              <div class="color-legend" style="margin-top: 10px;">
+                <span class="mono">0° (正実)</span>
+                <div class="color-wheel-bar" aria-hidden="true"></div>
+                <span class="mono">±180° (負実) → 360°</span>
+              </div>
+            </div>
+            <div class="lab-controls">
+              <div class="control-group">
+                <div class="control-label"><span>複素関数 f(z) を自由入力</span></div>
+                <div class="expr-row">
+                  <input
+                    type="text"
+                    id="lab3-expr"
+                    class="text-input"
+                    value="(z - 1) / (z^2 + z + 1)"
+                    aria-label="複素関数式"
+                    placeholder="例: (z^2 - 1)/(z - i)^2"
+                  />
+                  <button type="button" class="btn btn-primary btn-sm" id="lab3-apply">描画</button>
+                </div>
+                <div class="error-banner" id="lab3-error" hidden></div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label"><span>代表プリセット（クリックで即時描画）</span></div>
+                <div class="preset-row">
+                  <button type="button" class="preset-pill" data-lab3-expr="z^3 - 1">z³ − 1（零点3個）</button>
+                  <button type="button" class="preset-pill is-active" data-lab3-expr="(z - 1) / (z^2 + z + 1)">(z−1)/(z²+z+1)</button>
+                  <button type="button" class="preset-pill" data-lab3-expr="1 / ((z - 1) * (z + 1)^2)">1位と2位の極</button>
+                  <button type="button" class="preset-pill" data-lab3-expr="sin(z)">sin(z)</button>
+                  <button type="button" class="preset-pill" data-lab3-expr="exp(1/z)">e^(1/z)（真性特異点）</button>
+                  <button type="button" class="preset-pill" data-lab3-expr="log(z)">log(z)（分枝切断）</button>
+                  <button type="button" class="preset-pill" data-lab3-expr="gamma(z)">Γ(z)（ガンマ関数）</button>
+                  <button type="button" class="preset-pill" data-lab3-expr="(z^2 - 1)*(z - 2 - i)^2 / (z^2 + 2 + 2i)">古典教材例</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <span>表示範囲（実軸・虚軸）</span>
+                  <span class="mono" id="lab3-range-val">±2.6</span>
+                </div>
+                <input type="range" id="lab3-range" min="1.2" max="6.0" step="0.2" value="2.6" />
+              </div>
+
+              <div class="check-row">
+                <label><input type="checkbox" id="lab3-mod-contours" checked /> 絶対値等高線 (2ⁿ)</label>
+                <label><input type="checkbox" id="lab3-phase-rays" checked /> 位相線 (30°刻み)</label>
+              </div>
+
+              <div class="metrics-box" id="lab3-inspect">
+                <div class="metric-row"><span>計測プローブ</span><strong>画像上にカーソルを乗せてください</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lab 04: Contour Integration & Residue Simulator -->
+        <div class="lab-panel" data-lab-panel="lab-contour" hidden>
+          <div class="lab-header">
+            <div>
+              <h3>ラボ04：複素線積分・コーシーの積分定理＆留数定理シミュレーター</h3>
+              <p>閉曲線 $C$ の中心をドラッグして極（×印）を囲んだり外したりすると、数値線積分が $0$ から $2\pi i \sum \mathrm{Res}$ へ劇的にジャンプします。</p>
+            </div>
+          </div>
+          <div class="lab-grid">
+            <div class="canvas-frame">
+              <canvas id="lab4-canvas" aria-label="複素線積分と留数定理シミュレーター"></canvas>
+              <span class="canvas-caption">閉曲線 C の中心をドラッグ</span>
+            </div>
+            <div class="lab-controls">
+              <div class="control-group">
+                <div class="control-label"><span>被積分関数 f(z)</span></div>
+                <div class="preset-row">
+                  <button type="button" class="preset-pill" data-lab4-preset="inv_z">1 / z</button>
+                  <button type="button" class="preset-pill is-active" data-lab4-preset="two_poles">1 / (z² − 1)</button>
+                  <button type="button" class="preset-pill" data-lab4-preset="real_int">1 / (z² + 1)</button>
+                  <button type="button" class="preset-pill" data-lab4-preset="exp_poles">eᶻ / (z(z−1.5))</button>
+                  <button type="button" class="preset-pill" data-lab4-preset="double_pole">2位の極あり</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label"><span>積分路 C の形状・向き</span></div>
+                <div class="preset-row">
+                  <button type="button" class="preset-pill is-active" data-lab4-shape="circle">円</button>
+                  <button type="button" class="preset-pill" data-lab4-shape="ellipse">楕円</button>
+                  <button type="button" class="preset-pill" data-lab4-shape="rect">長方形</button>
+                  <button type="button" class="btn-ghost-sm" id="lab4-dir-btn">向き: 反時計回り (+)</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <span>積分路のサイズ R</span>
+                  <span class="mono" id="lab4-radius-val">R = 0.95</span>
+                </div>
+                <input type="range" id="lab4-radius" min="0.35" max="2.2" step="0.05" value="0.95" />
+              </div>
+
+              <div class="metrics-box" id="lab4-readout"></div>
+              <div class="poles-list" id="lab4-poles"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lab 05: Riemann Sphere & Mandelbrot/Julia Explorer -->
+        <div class="lab-panel" data-lab-panel="lab-sphere" hidden>
+          <div class="lab-header">
+            <div>
+              <h3>ラボ05：リーマン球面（3D立体射影）＆ マンデルブロ／ジュリア集合</h3>
+              <p>大学発展の幾何学「無限遠点を含むリーマン球面」と、複素力学系の象徴「マンデルブロ集合・ジュリア集合」を切り替えて探索できます。</p>
+            </div>
+            <div class="preset-row" role="group" aria-label="ラボ05サブモード">
+              <button type="button" class="preset-pill is-active" data-lab5-mode="sphere">3D リーマン球面</button>
+              <button type="button" class="preset-pill" data-lab5-mode="fractal">マンデルブロ＆ジュリア集合</button>
+            </div>
+          </div>
+
+          <!-- Mode A: 3D Riemann Sphere -->
+          <div id="lab5-sphere-pane">
+            <div class="lab-grid">
+              <div class="canvas-frame">
+                <canvas id="lab5-sphere-canvas" aria-label="3Dリーマン球面の立体射影"></canvas>
+                <span class="canvas-caption">ドラッグで 3D 球面を回転</span>
+              </div>
+              <div class="lab-controls">
+                <div class="control-group">
+                  <div class="control-label">
+                    <span>点 z の絶対値 |z|（大きくすると北極 ∞ へ！）</span>
+                    <span class="mono" id="lab5-r-val">|z| = 1.40</span>
+                  </div>
+                  <input type="range" id="lab5-r" min="0.05" max="6.0" step="0.05" value="1.40" />
+                </div>
+                <div class="control-group">
+                  <div class="control-label">
+                    <span>点 z の偏角 θ</span>
+                    <span class="mono" id="lab5-theta-val">θ = 45°</span>
+                  </div>
+                  <input type="range" id="lab5-theta" min="-180" max="180" step="3" value="45" />
+                </div>
+                <div class="metrics-box" id="lab5-sphere-readout"></div>
+                <div class="lab-note">
+                  <strong>見どころ：</strong>青い直線 $\mathrm{Re}(z) = 1$ は、北極 $N = \infty$ からの立体射影によって<strong>北極を通る球面上の円</strong>に写ります。これがメビウス変換で「直線と円が同じ一般化円」になる幾何学的正体です！
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mode B: Mandelbrot & Julia -->
+          <div id="lab5-fractal-pane" hidden>
+            <div class="control-group" style="margin-bottom: 12px;">
+              <div class="preset-row">
+                <button type="button" class="preset-pill" data-lab5-c="-0.74,0.14">シーホース渓谷</button>
+                <button type="button" class="preset-pill" data-lab5-c="-0.123,0.745">ドゥアディのウサギ</button>
+                <button type="button" class="preset-pill" data-lab5-c="0,1">樹状突起 c = i</button>
+                <button type="button" class="preset-pill" data-lab5-c="-0.75,0">サンマルコ c = −0.75</button>
+                <button type="button" class="preset-pill" data-lab5-c="0.34,0.36">カントール塵（外部）</button>
+              </div>
+            </div>
+            <div class="lab-dual-canvases" style="margin-bottom: 14px;">
+              <div class="canvas-frame">
+                <canvas id="lab5-mandel-canvas" aria-label="マンデルブロ集合（クリックで c を選択）"></canvas>
+                <span class="canvas-caption">マンデルブロ集合（クリック＆ドラッグで c 選択）</span>
+              </div>
+              <div class="canvas-frame">
+                <canvas id="lab5-julia-canvas" aria-label="ジュリア集合"></canvas>
+                <span class="canvas-caption">対応するジュリア集合 J_c</span>
+              </div>
+            </div>
+            <div class="metrics-box" id="lab5-fractal-readout"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Theorem Maps, Singularity Classification & Pitfalls -->
+    <section class="section" id="reference">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">THEOREMS, SINGULARITIES &amp; PITFALLS</p>
+            <h2 class="section-title">定理・孤立特異点マップ ＆ 定番の落とし穴</h2>
+            <p class="section-desc">
+              大学試験や研究で繰り返し参照する「正則関数の8大特徴」「孤立特異点の完全比較表」「複素解析で誰もがハマる6大誤解」を一望できます。
+            </p>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">正則関数の8大特徴・同値条件（単連結領域 $D$ 上）</h3>
+        <div class="equiv-grid" id="equivalence-grid"></div>
+
+        <h3 class="sub-heading">孤立特異点・分岐点の完全比較表</h3>
+        <div class="table-scroll">
+          <table class="ref-table">
+            <thead>
+              <tr>
+                <th>特異点の種類</th>
+                <th>ローラン展開の特徴</th>
+                <th>極限・局所挙動</th>
+                <th>留数の求め方</th>
+                <th>代表例</th>
+                <th>ドメインカラーリングでの見た目</th>
+              </tr>
+            </thead>
+            <tbody id="singularity-tbody"></tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-heading">複素解析で誰もがハマる6大落とし穴（反例つき）</h3>
+        <div class="pitfalls-grid" id="pitfalls-grid"></div>
+      </div>
+    </section>
+
+    <!-- Section 4: Practice Quiz (20 Questions) & Searchable Glossary (50 Terms) -->
+    <section class="section section-alt" id="quiz-glossary">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">PRACTICE QUIZ &amp; GLOSSARY</p>
+            <h2 class="section-title">実戦演習クイズ（20問）＆ 用語・公式辞典（50語）</h2>
+            <p class="section-desc">
+              高校の極形式・ド・モアブルから、大学のCR方程式・留数定理・ルーシェの定理まで20問で定着チェック。50語の辞典は即座に検索できます。
+            </p>
+          </div>
+          <div class="preset-row" role="tablist" aria-label="クイズと辞典の切替">
+            <button type="button" class="preset-pill is-active" data-qg-tab="quiz">実戦演習クイズ (20問)</button>
+            <button type="button" class="preset-pill" data-qg-tab="glossary">用語・公式辞典 (50語)</button>
+          </div>
+        </div>
+
+        <!-- Quiz Pane -->
+        <div id="pane-quiz">
+          <div class="qg-toolbar">
+            <div class="preset-row" role="group" aria-label="クイズカテゴリ">
+              <button type="button" class="preset-pill is-active" data-quiz-cat="all">すべて (20)</button>
+              <button type="button" class="preset-pill" data-quiz-cat="高校・複素平面">高校・複素平面</button>
+              <button type="button" class="preset-pill" data-quiz-cat="正則・等角写像">正則・等角写像</button>
+              <button type="button" class="preset-pill" data-quiz-cat="複素積分・留数">複素積分・留数</button>
+              <button type="button" class="preset-pill" data-quiz-cat="発展・応用">発展・応用</button>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <span class="mono" id="quiz-score" style="font-size: 0.84rem; font-weight: 600;">スコア 0 / 0</span>
+              <button type="button" class="btn-ghost-sm" id="quiz-reset-btn">解答をリセット</button>
+            </div>
+          </div>
+          <div class="quiz-list" id="quiz-list"></div>
+        </div>
+
+        <!-- Glossary Pane -->
+        <div id="pane-glossary" hidden>
+          <div class="glossary-controls">
+            <input
+              type="search"
+              id="glossary-search"
+              class="glossary-search"
+              placeholder="用語・英語名・数式で検索（例：留数, ローラン, リーマン, Cauchy, 極形式）"
+              aria-label="用語辞典を検索"
+            />
+            <div class="preset-row" role="group" aria-label="用語カテゴリ">
+              <button type="button" class="preset-pill is-active" data-glossary-cat="all">すべて</button>
+              <button type="button" class="preset-pill" data-glossary-cat="基礎・代数">基礎・代数</button>
+              <button type="button" class="preset-pill" data-glossary-cat="複素平面・極形式">複素平面・極形式</button>
+              <button type="button" class="preset-pill" data-glossary-cat="初等関数・多価性">初等関数・多価性</button>
+              <button type="button" class="preset-pill" data-glossary-cat="正則性・等角写像">正則性・等角写像</button>
+              <button type="button" class="preset-pill" data-glossary-cat="積分・特異点・留数">積分・特異点・留数</button>
+              <button type="button" class="preset-pill" data-glossary-cat="発展・現代応用">発展・現代応用</button>
+            </div>
+            <span class="mono" id="glossary-count" style="font-size: 0.8rem; color: var(--text-muted);">50 / 50 語</span>
+          </div>
+          <div class="glossary-grid" id="glossary-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sponsor Banner 2: Compact PR Strip before Footer -->
+    <aside class="sponsor-section" aria-label="スポンサー案内：HisatorNotebook">
+      <div class="container">
+        <div class="sponsor-compact">
+          <div class="sponsor-compact-left">
+            <img
+              class="sponsor-compact-logo"
+              src="./assets/hisator-logo.png"
+              width="48"
+              height="48"
+              alt="HisatorNotebook"
+              decoding="async"
+            />
+            <div class="sponsor-compact-text">
+              <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 3px;">
+                <span class="sponsor-pr-badge">PR · 広告</span>
+                <span style="font-size: 0.75rem; color: var(--text-muted);">Windows / Android 対応 · 無料から利用可能</span>
+              </div>
+              <h3>学んだ複素解析を「自分だけの知識マップ」に整理しませんか？ — HisatorNotebook</h3>
+              <p>マインドマップ・PDF直接書き込み・広告なし動画学習・3大AI・317資格試験対策を1つに統合したオールインワン学習ノート。</p>
+            </div>
+          </div>
+          <a
+            class="btn btn-warm btn-sm"
+            id="ad-bottom-cta"
+            href="https://hisator-notebook.com/"
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+          >
+            hisator-notebook.com を見る ↗
+          </a>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Site Footer with Live Visitor Counter Showcase -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="#top">
+            <img class="brand-mark" src="./favicon.svg" width="32" height="32" alt="" />
+            <span class="brand-text">
+              <span class="brand-title">複素数・複素解析アトラス</span>
+              <span class="brand-sub">Complex Analysis Atlas</span>
+            </span>
+          </a>
+          <p>
+            高校の虚数・複素平面・極形式・ド・モアブルの定理から、大学のオイラーの公式・コーシー＝リーマン方程式・等角写像・複素積分・留数定理・リーマン球面・ゼータ関数までを、厳密な数式と動く実験室で網羅的に学べるオープン学習サイトです。
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-links-title">クイックリンク</h3>
+          <ul class="footer-links">
+            <li><a href="#curriculum">全12章カリキュラム（高校〜大学）</a></li>
+            <li><a href="#labs">動く複素解析実験室（全5ラボ）</a></li>
+            <li><a href="#reference">正則関数の8大特徴・特異点比較表</a></li>
+            <li><a href="#quiz-glossary">実戦演習クイズ 20問</a></li>
+            <li><a href="#quiz-glossary">用語・公式辞典 50語</a></li>
+            <li>
+              <a href="https://hisator-notebook.com/" target="_blank" rel="sponsored noopener noreferrer">
+                HisatorNotebook (PR) ↗
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/PG-Darksan/complex-analysis" target="_blank" rel="noopener noreferrer">
+                GitHub リポジトリ ↗
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Live Visitor Counter Card -->
+        <div class="visitor-card" aria-label="サイト来客数カウンター">
+          <div class="visitor-card-head">
+            <span class="visitor-card-title">来客数カウンター</span>
+            <span class="vc-live-badge">
+              <span class="vc-dot" id="vc-status-dot"></span>
+              <span id="vc-status-note">集計中...</span>
+            </span>
+          </div>
+          <div class="visitor-stats">
+            <div class="visitor-stat-box">
+              <div class="visitor-stat-label">サイト累計来客数</div>
+              <div class="visitor-stat-num" id="footer-visitor-count">...</div>
+            </div>
+            <div class="visitor-stat-box">
+              <div class="visitor-stat-label">あなたの訪問回数</div>
+              <div class="visitor-stat-num" id="personal-visit-count">1</div>
+            </div>
+          </div>
+          <p class="visitor-note">
+            同一ブラウザからのアクセスは1日1回まで全体カウントに加算されます（リアルタイム公開カウンターAPI連携・オフライン時自動フォールバック対応）。
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Complex Analysis Atlas — Built with Vanilla HTML / CSS / JavaScript &amp; KaTeX.</span>
+        <span>Sponsored by <a href="https://hisator-notebook.com/" target="_blank" rel="sponsored noopener noreferrer">HisatorNotebook</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Global Search Modal -->
+  <div class="modal-backdrop" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="サイト内検索">
+    <div class="search-modal-card">
+      <div class="search-modal-head">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          type="search"
+          id="global-search-input"
+          class="search-modal-input"
+          placeholder="章・実験室・用語を検索（例：留数、メビウス、オイラー、ローラン、極形式）"
+          aria-label="検索キーワード"
+        />
+        <button type="button" class="btn-ghost-sm" id="close-search-btn">ESC</button>
+      </div>
+      <div class="search-modal-results" id="global-search-results"></div>
+    </div>
+  </div>
+</body>
+</html>
