@@ -846,7 +846,7 @@
         zScaleDiv: 5.2,
         wScaleDiv: 7.5,
         grid: "cartesian",
-        note: "原点以外で等角。直交格子が互いに直交する放物線群に写り、原点で角度が2倍に開く。"
+        note: "原点以外で等角。直交格子が直交する放物線群に写り、原点で角度が2倍に開く"
       },
       inv: {
         label: "w = 1 / z",
@@ -854,7 +854,7 @@
         zScaleDiv: 5.2,
         wScaleDiv: 5.2,
         grid: "cartesian",
-        note: "反転写像。原点を通らない直線は原点を通る円へ、単位円の内部は外部へ写る。"
+        note: "反転写像。原点を通らない直線は原点を通る円へ、単位円の内部は外部へ写る"
       },
       exp: {
         label: "w = eᶻ",
@@ -862,7 +862,7 @@
         zScaleDiv: 6.4,
         wScaleDiv: 7.0,
         grid: "cartesian",
-        note: "垂直線 x=const が同心円 |w|=eˣ に、水平線 y=const が放射状半直線に写る。"
+        note: "垂直線 x=const が同心円 |w|=eˣ に、水平線 y=const が放射状半直線に写る"
       },
       sin: {
         label: "w = sin z",
@@ -870,7 +870,7 @@
         zScaleDiv: 5.8,
         wScaleDiv: 7.2,
         grid: "cartesian",
-        note: "直交格子が焦点 ±1 を共有する共焦点楕円と双曲線の美しい直交網に写る。"
+        note: "直交格子が、焦点 ±1 を共有する共焦点楕円と双曲線の直交網に写る"
       },
       cayley: {
         label: "w = (z − i) / (z + i)",
@@ -878,7 +878,7 @@
         zScaleDiv: 6.2,
         wScaleDiv: 3.4,
         grid: "upper",
-        note: "ケイリー変換（メビウス変換）。上半平面 Im(z)>0 全体が単位円板 |w|<1 内部へ完全に収まる！"
+        note: "ケイリー変換（メビウス変換）。上半平面 Im(z)>0 全体が単位円板 |w|<1 の内部に写る"
       },
       joukowsky: {
         label: "w = ½(z + 1/z)（翼型）",
@@ -886,7 +886,7 @@
         zScaleDiv: 5.0,
         wScaleDiv: 5.0,
         grid: "airfoil",
-        note: "ジューコフスキー変換。点 z=1 を通り中心を左上にずらした円が、飛行機の翼断面（翼型）に大変身！"
+        note: "ジューコフスキー変換。点 z=1 を通り中心を左上にずらした円が、翼断面（翼型）に写る"
       }
     };
 
@@ -1503,8 +1503,8 @@
         const badgeText = onBoundary
           ? "極が積分路上に接触（発散）"
           : insideCount === 0
-          ? "内部に極なし → コーシーの積分定理により 0！"
-          : `内部の極 ${insideCount} 個 → 留数定理 2πi·ΣRes と一致！`;
+          ? "内部に極なし → コーシーの積分定理により 0"
+          : `内部の極 ${insideCount} 個 → 留数定理 2πi·ΣRes と一致`;
 
         readout.innerHTML = `
           <div class="metric-row"><span>被積分関数</span><strong class="mono">${preset.name}</strong></div>
@@ -2038,7 +2038,7 @@
       if (fReadout) {
         fReadout.innerHTML = `
           <div class="metric-row"><span>選択パラメータ c</span><strong class="mono">c = ${M.formatComplex(fState.c, 3)}</strong></div>
-          <div class="metric-row is-highlight"><span>ファトゥ＝ジュリアの二分定理</span><strong>${inM ? "c ∈ M → ジュリア集合は連結（1つに繋がる）" : "c ∉ M → ジュリア集合は完全不連結（カントール塵）"}</strong></div>
+          <div class="metric-row is-highlight"><span>ファトゥ＝ジュリアの二分定理</span><strong>${inM ? "c ∈ M → ジュリア集合は連結" : "c ∉ M → ジュリア集合は完全不連結（カントール塵）"}</strong></div>
         `;
       }
     }

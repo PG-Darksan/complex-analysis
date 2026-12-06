@@ -243,11 +243,11 @@
     }
 
     const LAB_NAMES = {
-      "lab-plane": "ラボ01：複素平面・極形式＆ド・モアブル実験室",
-      "lab-conformal": "ラボ02：等角写像・メビウス変換＆翼型ラボ",
-      "lab-domain": "ラボ03：ドメインカラーリング・複素関数スタジオ",
-      "lab-contour": "ラボ04：複素線積分・コーシー＆留数シミュレーター",
-      "lab-sphere": "ラボ05：リーマン球面 ＆ マンデルブロ／ジュリア集合"
+      "lab-plane": "ラボ01：複素平面・極形式・ド・モアブル",
+      "lab-conformal": "ラボ02：等角写像・メビウス変換・翼型",
+      "lab-domain": "ラボ03：ドメインカラーリング",
+      "lab-contour": "ラボ04：複素線積分・留数",
+      "lab-sphere": "ラボ05：リーマン球面・マンデルブロ／ジュリア集合"
     };
 
     function renderReader() {
@@ -306,7 +306,7 @@
 
         <div class="reader-actions">
           <button type="button" class="btn ${isDone ? "btn-emerald" : "btn-outline"}" id="toggle-mastered-btn">
-            ${isDone ? "✓ 理解済み（解除する）" : "この章を理解済みにチェック"}
+            ${isDone ? "✓ 理解済み（解除）" : "この章を理解済みにする"}
           </button>
           <button type="button" class="btn btn-primary" id="jump-chapter-lab-btn">
             ${LAB_NAMES[ch.labTarget] || "実験室で試す"} へ →
@@ -350,7 +350,7 @@
           updateProgress();
           renderList();
           masterBtn.className = `btn ${nowDone ? "btn-emerald" : "btn-outline"}`;
-          masterBtn.textContent = nowDone ? "✓ 理解済み（解除する）" : "この章を理解済みにチェック";
+          masterBtn.textContent = nowDone ? "✓ 理解済み（解除）" : "この章を理解済みにする";
         });
       }
 
@@ -582,7 +582,7 @@
       if (glossCount) glossCount.textContent = `${filtered.length} / ${DATA.GLOSSARY.length} 語`;
 
       if (filtered.length === 0) {
-        glossGrid.innerHTML = `<p class="empty-msg">該当する用語が見つかりませんでした。</p>`;
+        glossGrid.innerHTML = `<p class="empty-msg">該当する用語なし</p>`;
         return;
       }
 
@@ -639,11 +639,11 @@
     if (!backdrop || !input || !resultsEl) return;
 
     const LAB_ITEMS = [
-      { type: "実験室", title: "ラボ01：複素平面・極形式＆ド・モアブル実験室", desc: "加減乗除・極形式・べき乗・n乗根をドラッグ操作", action: () => switchLabTab("lab-plane", true) },
-      { type: "実験室", title: "ラボ02：等角写像・メビウス変換＆翼型ラボ", desc: "z², 1/z, e^z, sin z, ケイリー変換, ジューコフスキー翼型", action: () => switchLabTab("lab-conformal", true) },
-      { type: "実験室", title: "ラボ03：ドメインカラーリング・複素関数スタジオ", desc: "自由数式入力・色相マップ・零点/極/真性特異点/ガンマ関数", action: () => switchLabTab("lab-domain", true) },
-      { type: "実験室", title: "ラボ04：複素線積分・コーシー＆留数シミュレーター", desc: "閉曲線ドラッグで数値線積分と留数定理2πiΣResを比較", action: () => switchLabTab("lab-contour", true) },
-      { type: "実験室", title: "ラボ05：リーマン球面 ＆ マンデルブロ／ジュリア集合", desc: "3D立体射影と複素力学系フラクタル連動エクスプローラー", action: () => switchLabTab("lab-sphere", true) }
+      { type: "実験室", title: "ラボ01：複素平面・極形式・ド・モアブル", desc: "加減乗除・極形式・べき乗・n乗根をドラッグ操作", action: () => switchLabTab("lab-plane", true) },
+      { type: "実験室", title: "ラボ02：等角写像・メビウス変換・翼型", desc: "z², 1/z, e^z, sin z, ケイリー変換, ジューコフスキー翼型", action: () => switchLabTab("lab-conformal", true) },
+      { type: "実験室", title: "ラボ03：ドメインカラーリング", desc: "数式入力・色相マップ・零点/極/真性特異点/ガンマ関数", action: () => switchLabTab("lab-domain", true) },
+      { type: "実験室", title: "ラボ04：複素線積分・留数", desc: "閉曲線をドラッグして数値線積分と留数定理 2πiΣRes を比較", action: () => switchLabTab("lab-contour", true) },
+      { type: "実験室", title: "ラボ05：リーマン球面・マンデルブロ／ジュリア集合", desc: "3D立体射影と複素力学系フラクタル", action: () => switchLabTab("lab-sphere", true) }
     ];
 
     const index = [
@@ -682,7 +682,7 @@
       const q = raw.trim().toLowerCase();
       const hits = (q ? index.filter((item) => item.haystack.includes(q)) : index.slice(0, 8)).slice(0, 14);
       if (hits.length === 0) {
-        resultsEl.innerHTML = `<p class="empty-msg">「${raw}」に一致する項目が見つかりませんでした。</p>`;
+        resultsEl.innerHTML = `<p class="empty-msg">「${raw}」に一致する項目なし</p>`;
         return;
       }
       resultsEl.innerHTML = hits
