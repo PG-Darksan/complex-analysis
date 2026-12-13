@@ -2,7 +2,7 @@
 
 高校数学（数学II・数学C）の虚数・複素平面・極形式・ド・モアブルの定理から、大学数学の複素関数論・複素解析（オイラーの公式、コーシー＝リーマン方程式、等角写像、メビウス変換、複素線積分、コーシーの積分定理・積分公式、ローラン展開、留数定理、解析接続、リーマン面、ガンマ・ゼータ関数、理工学応用）までを体系的に学べるインタラクティブWeb学習サイトです。
 
-- **公開URL（GitHub Pages）**: https://pg-darksan.github.io/complex-analysis/
+- **公開URL（GitHub Pages）**: https://complex-analysis.hisator-notebook.com/
 - **スポンサー**: [HisatorNotebook](https://hisator-notebook.com/)
 
 ## 主な機能

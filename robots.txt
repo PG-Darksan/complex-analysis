@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://pg-darksan.github.io/complex-analysis/sitemap.xml
+Sitemap: https://complex-analysis.hisator-notebook.com/sitemap.xml
